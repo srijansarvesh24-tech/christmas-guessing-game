@@ -1,76 +1,74 @@
 
-// List of possible gifts
-const gifts = ["Toy", "Book", "Chocolate", "Socks", "Puzzle"];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa's Gift Challenge 🎄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-// Santa randomly selects a gift
-let secretGift = gifts[Math.floor(Math.random() * gifts.length)];
+<body>
 
-let attempts = 0;
-const maxAttempts = 5;
-let won = false;
+    <div id="snow-container"></div>
 
-// Get HTML elements
-const buttons = document.querySelectorAll(".gift-btn");
-const message = document.getElementById("message");
-const attemptsText = document.getElementById("attempts");
-const restartButton = document.getElementById("restart");
+    <div class="game-container">
 
-// Handle player's guess
-buttons.forEach(button => {
+        <h1>🎄 Santa's Gift Challenge 🎄</h1>
 
-    button.addEventListener("click", function() {
+        <p class="subtitle">
+            Welcome to Santa's Christmas game!
+        </p>
 
-        // Stop if game is over
-        if (attempts >= maxAttempts || won) {
-            return;
-        }
+        <div class="player-section">
+            <label for="playerName">👤 Enter your name</label>
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Your name..."
+                maxlength="20"
+            >
+        </div>
 
-        const guess = this.textContent.trim().split(" ").slice(1).join(" ");
+        <h2>🎁 Guess Santa's Secret Gift!</h2>
 
-        attempts++;
+        <p class="instructions">
+            You have 5 chances. Choose wisely!
+        </p>
 
-        // Check the guess
-        if (guess === secretGift) {
+        <div class="gifts">
+            <button class="gift-btn" data-gift="Toy">🧸 Toy</button>
+            <button class="gift-btn" data-gift="Book">📚 Book</button>
+            <button class="gift-btn" data-gift="Chocolate">🍫 Chocolate</button>
+            <button class="gift-btn" data-gift="Socks">🧦 Socks</button>
+            <button class="gift-btn" data-gift="Puzzle">🧩 Puzzle</button>
+        </div>
 
-            message.textContent = "🎉 Correct! You found Santa's gift!";
-            message.style.color = "#ffd700";
+        <p id="message">Make your first guess!</p>
 
-            won = true;
+        <p id="attempts">Attempts remaining: 5</p>
 
-        } else {
+        <button id="restart">🔄 Play Again</button>
 
-            message.textContent = "❌ Wrong gift! Try again!";
-            message.style.color = "#ff7777";
+        <button id="musicButton">🎵 Music: OFF</button>
 
-        }
+        <div class="leaderboard">
+            <h2>🏆 Christmas Leaderboard</h2>
 
-        // Update attempts
-        attemptsText.textContent =
-            "Attempts remaining: " + (maxAttempts - attempts);
+            <ol id="scoreList">
+                <li>No winners yet. Be the first!</li>
+            </ol>
+        </div>
 
-        // Game over
-        if (!won && attempts === maxAttempts) {
+        <p class="footer">
+            Made with ❤️ for Christmas 🎅
+        </p>
 
-            message.textContent =
-                "🎁 Game Over! Santa's gift was " + secretGift;
+    </div>
 
-        }
+    <div id="celebration"></div>
 
-    });
+    <script src="script.js"></script>
 
-});
-
-// Restart game
-restartButton.addEventListener("click", function() {
-
-    secretGift = gifts[Math.floor(Math.random() * gifts.length)];
-
-    attempts = 0;
-    won = false;
-
-    message.textContent = "Make your first guess!";
-    message.style.color = "white";
-
-    attemptsText.textContent = "Attempts remaining: 5";
-
-});
+</body>
+</html>
